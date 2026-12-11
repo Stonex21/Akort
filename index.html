@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Akort</title>
-<meta name="claude:search" content="Müzik aleti alan müşteriler için bir uygulama: ana sayfa, mikrofonla çalışan akort aleti ve sipariş numarası ya da kodla açılan enstrümana özel videolar. Akort aleti gitar, bas gitar, ukulele ve keman için teli dinler ve ibreyle ne kadar pes ya da tiz olduğunu gösterir. Teller tek tek seçilip referans sesi çalınabilir. Koyu zeminli, büyük ibreli, telefon için tasarlanmış bir tuner uygulaması.">
+<meta name="claude:search" content="Müzik aleti alan müşteriler için bir uygulama: ana sayfa, mikrofonla çalışan akort aleti metronom, gitar ve ukulele akor kütüphanesi ve sipariş numarası ya da kodla açılan enstrümana özel videolar. Akort aleti gitar, bas gitar, ukulele ve keman için teli dinler ve ibreyle ne kadar pes ya da tiz olduğunu gösterir. Teller tek tek seçilip referans sesi çalınabilir. Koyu zeminli, büyük ibreli, telefon için tasarlanmış bir tuner uygulaması.">
 <meta name="theme-color" content="#12181c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -42,6 +42,26 @@ h2{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .empty p{margin:0 0 10px;color:var(--mut)}.empty p b{color:var(--ink)}
 .link{display:grid;place-items:center;text-decoration:none;margin-top:8px}
 .mut{color:var(--mut);margin:0}
+.wide{width:100%}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 16px;text-align:center}
+.dots{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--line);transition:transform .08s}
+.dots i.a{outline:2px solid var(--mut);outline-offset:2px}
+.dots i.on{background:var(--acc);transform:scale(1.25)}
+.bpm{margin-top:18px}.bpm output{display:block;font-size:84px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bpm span{color:var(--mut);font-size:14px}
+.tname{font-weight:700;font-size:18px;margin-top:6px}
+.mrow{display:flex;align-items:center;gap:12px;margin-top:18px}
+.mrow input{flex:1;accent-color:var(--acc);height:44px}
+.cgrp{margin:8px 0 18px}.cgrp h3{font-size:18px;margin:0 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.chord{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 6px 6px;text-align:center}
+.chord b{display:block;font-size:20px;line-height:1.1}.chord small{display:block;font-size:12px;color:var(--mut);min-height:18px}
+.chord svg{max-height:none;margin-top:4px}
+.chord.on{border-color:var(--acc)}
+.cs{stroke:var(--mut);stroke-width:1.2}.cf{stroke:var(--line);stroke-width:1.5}.cn{stroke:var(--ink);stroke-width:4}
+.cd{fill:var(--ink)}.cx{fill:none;stroke:var(--mut);stroke-width:1.6}.ct{fill:var(--mut);font-size:10px;font-family:inherit}
+@media(max-width:400px){.tabs span{font-size:11px}}
 .form{display:flex;flex-direction:column;gap:10px}
 .form label{font-weight:700}
 .form input{font:inherit;font-size:20px;letter-spacing:.04em;min-height:56px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
@@ -105,7 +125,9 @@ footer{color:var(--mut);font-size:13px;text-align:center}
       <h1>Hoş geldin</h1>
       <p>Enstrümanın için gereken her şey burada: akort, videolar ve ipuçları.</p>
     </div>
-    <a class="card" href="#akort"><i class="ic"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16 15 9"/></svg></i><span><b>Akort et</b><small>Gitar, bas, ukulele, keman</small></span></a>
+    <a class="card" href="#akort"><i class="ic"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16 15 9"/></svg></i><span><b>Akort et</b><small>Gitar, bağlama, bas, ukulele, keman</small></span></a>
+    <a class="card" href="#metronom"><i class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="m12 15 5-8"/></svg></i><span><b>Metronom</b><small>Tempoda kal, ritmini geliştir</small></span></a>
+    <a class="card" href="#akorlar"><i class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M9 3v18M15 3v18"/><circle cx="12" cy="12" r="1.5"/></svg></i><span><b>Akor kütüphanesi</b><small>Gitar ve ukulele akor şemaları</small></span></a>
     <a class="card" href="#videolar"><i class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></i><span><b>Videolarım</b><small>Enstrümanına özel dersler ve ipuçları</small></span></a>
     <a class="card" href="#kod"><i class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h.01M11 12h.01M15 12h2"/></svg></i><span><b>Sipariş veya kod gir</b><small>Satın aldığın ürünün videolarını aç</small></span></a>
   </section>
@@ -148,6 +170,30 @@ footer{color:var(--mut);font-size:13px;text-align:center}
   <footer>Tele dokun, referans sesini dinle.</footer>
 </section>
 
+  <section class="view" id="v-metronom" hidden>
+    <h2>Metronom</h2>
+    <div class="mcard">
+      <div class="dots" id="mDots"></div>
+      <div class="bpm"><output id="mBpm">100</output><span>vuruş / dakika</span></div>
+      <div class="tname" id="mName">Andante</div>
+      <div class="mrow">
+        <button class="iconbtn" id="mDown" aria-label="Tempoyu azalt">−</button>
+        <input type="range" id="mRange" min="40" max="240" value="100" aria-label="Tempo">
+        <button class="iconbtn" id="mUp" aria-label="Tempoyu artır">+</button>
+      </div>
+    </div>
+    <div class="row"><span>Ölçü</span><nav class="chips" id="mMeter" aria-label="Ölçü"></nav></div>
+    <button class="sec wide" id="mTap">Tempoyu dokunarak bul</button>
+    <button class="big" id="mStart">Başlat</button>
+  </section>
+
+  <section class="view" id="v-akorlar" hidden>
+    <h2>Akor kütüphanesi</h2>
+    <nav class="chips" id="cInst" aria-label="Enstrüman"></nav>
+    <p class="mut">Akora dokun, sesini dinle. Siyah noktalar parmaklarının basacağı yerleri, ✕ çalınmayan teli, ○ boş çalınan teli gösterir.</p>
+    <div id="cList"></div>
+  </section>
+
   <section class="view" id="v-videolar" hidden>
     <h2>Videolarım</h2>
     <div class="empty">
@@ -171,6 +217,8 @@ footer{color:var(--mut);font-size:13px;text-align:center}
 <nav class="tabs" aria-label="Menü">
   <a href="#" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Ana sayfa</span></a>
   <a href="#akort" data-v="akort"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16 15 9"/></svg><span>Akort</span></a>
+  <a href="#metronom" data-v="metronom"><svg viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="m12 15 5-8"/></svg><span>Metronom</span></a>
+  <a href="#akorlar" data-v="akorlar"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M9 3v18M15 3v18"/><circle cx="12" cy="12" r="1.5"/></svg><span>Akorlar</span></a>
   <a href="#videolar" data-v="videolar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Videolarım</span></a>
 </nav>
 
@@ -185,8 +233,11 @@ const INST=[
   {id:'half',name:'Gitar ½ pes',s:[39,44,49,54,58,63]},
   {id:'bass',name:'Bas gitar',s:[28,33,38,43]},
   {id:'uke',name:'Ukulele',s:[67,60,64,69]},
-  {id:'vln',name:'Keman',s:[55,62,69,76]}
+  {id:'vln',name:'Keman',s:[55,62,69,76]},
+  // Bağlama: sap boyu ve ahenk farklı olabildiği için oktavdan bağımsız, nota adına göre akort edilir
+  {id:'baglama',name:'Bağlama (bozuk düzen)',s:[62,67,69],pc:true,lab:['Üst tel','Orta tel','Alt tel']}
 ];
+const pcd=(x,q)=>x-q-12*Math.round((x-q)/12); // en yakın oktavdaki fark
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('akort.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('akort.'+k,JSON.stringify(v))}catch(e){}}};
@@ -217,12 +268,13 @@ function drawInst(){
   $('inst').innerHTML=INST.map(i=>`<button aria-pressed="${i===inst}" data-id="${i.id}">${i.name}</button>`).join('');
   drawStrings();
 }
+const tl=i=>inst.lab?inst.lab[i]:(inst.s.length-i)+'. tel';
 function drawStrings(){
   const s=inst.s;
   $('strings').hidden=!s.length; $('autoRow').hidden=!s.length;
-  $('strings').innerHTML=s.map((m,i)=>`<button data-m="${m}" class="${m===lock?'lock':''} ${done.has(m)?'done':''} ${cur&&cur.str===m?'cur':''}" aria-label="${s.length-i}. tel ${nm(m)}${oct(m)}, referans sesini çal"><b>${nm(m)}</b><span>${s.length-i}. tel</span></button>`).join('');
+  $('strings').innerHTML=s.map((m,i)=>`<button data-m="${m}" class="${m===lock?'lock':''} ${done.has(m)?'done':''} ${cur&&cur.str===m?'cur':''}" aria-label="${tl(i)} ${nm(m)}, referans sesini çal"><b>${nm(m)}</b><span>${tl(i)}</span></button>`).join('');
   $('auto').hidden=lock==null;
-  $('modeTxt').textContent=lock==null?'Otomatik tel algılama açık':`${nm(lock)}${oct(lock)} teline kilitli`;
+  $('modeTxt').textContent=lock==null?'Otomatik tel algılama açık':`${nm(lock)}${inst.pc?'':oct(lock)} teline kilitli`;
 }
 function setA4(v){a4=Math.max(430,Math.min(450,v));$('aVal').textContent=a4+' Hz';store.set('a4',a4)}
 
@@ -269,6 +321,7 @@ function yin(b,sr,minF,maxF){
 
 function range(){
   if(!inst.s.length)return[38,1400];
+  if(inst.pc)return[55,1100];
   const lo=Math.min(...inst.s),hi=Math.max(...inst.s);
   return[freqOf(lo-5),freqOf(hi+7)];
 }
@@ -280,7 +333,7 @@ function near(x){return lock!=null?Math.abs(x-lock):Math.min(...inst.s.map(q=>Ma
 function feed(r,now){
   if(!r){if(cur&&!cur.stale&&now-lastGood>HOLD)cur.stale=true;return}
   let m=12*Math.log2(r.f/a4)+69;
-  if(inst.s.length){ // telefon mikrofonu kalın sesleri zayıf alır; oktav kaymasını düzelt
+  if(inst.s.length&&!inst.pc){ // telefon mikrofonu kalın sesleri zayıf alır; oktav kaymasını düzelt
     let bm=m;for(const x of[m-12,m+12])if(near(bm)>1.5&&near(x)<near(bm)-.5)bm=x;m=bm}
   if(hist.length){
     const med0=[...hist].sort((x,y)=>x-y)[hist.length>>1];
@@ -290,7 +343,8 @@ function feed(r,now){
   const med=[...hist].sort((x,y)=>x-y)[hist.length>>1];
   sm=sm==null?med:sm*.7+med*.3;
   let str=null,ref=Math.round(sm);
-  if(inst.s.length){str=lock!=null?lock:inst.s.reduce((p,q)=>Math.abs(q-sm)<Math.abs(p-sm)?q:p);ref=str}
+  if(inst.pc){str=lock!=null?lock:inst.s.reduce((p,q)=>Math.abs(pcd(sm,q))<Math.abs(pcd(sm,p))?q:p);ref=Math.round(sm-pcd(sm,str))}
+  else if(inst.s.length){str=lock!=null?lock:inst.s.reduce((p,q)=>Math.abs(q-sm)<Math.abs(p-sm)?q:p);ref=str}
   cur={m:sm,ref,str,cents:(sm-ref)*100,f:a4*Math.pow(2,(sm-69)/12),stale:false};lastGood=now;
 }
 
@@ -361,8 +415,107 @@ function stop(){running=false;cur=null;hist=[];sm=null;pend=0;$('lvl').style.wid
   try{window._wl&&window._wl.release()}catch(e){}
   ctx=null;demo=false;shown=0;target=0;$('start').textContent='Mikrofonu aç ve akort et';render(performance.now())}
 $('start').onclick=start;
+
+/* ---------- metronom ---------- */
+const METERS=[[2,'2/4'],[3,'3/4'],[4,'4/4'],[6,'6/8']];
+let bpm=store.get('bpm',100),beats=store.get('beats',4),mOn=false,mctx=null,mNext=0,mBeat=0,mTimer=0,mQ=[],taps=[];
+const tempoName=b=>b<60?'Largo · çok ağır':b<76?'Adagio · ağır':b<108?'Andante · orta ağır':b<120?'Moderato · orta':b<168?'Allegro · hızlı':'Presto · çok hızlı';
+function mDraw(){
+  $('mBpm').textContent=bpm;$('mRange').value=bpm;$('mName').textContent=tempoName(bpm);
+  $('mMeter').innerHTML=METERS.map(([n,l])=>`<button aria-pressed="${n===beats}" data-n="${n}">${l}</button>`).join('');
+  $('mDots').innerHTML=Array.from({length:beats},(_,i)=>`<i class="${i===0||(beats===6&&i===3)?'a':''}"></i>`).join('');
+}
+function setBpm(v){bpm=Math.max(40,Math.min(240,Math.round(v)));store.set('bpm',bpm);mDraw()}
+function mClick(t,acc){
+  const o=mctx.createOscillator(),g=mctx.createGain();
+  o.frequency.value=acc?1600:1000;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(acc?.6:.35,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.05);
+  o.connect(g).connect(mctx.destination);o.start(t);o.stop(t+.06);
+}
+function mSched(){
+  while(mNext<mctx.currentTime+.12){
+    mClick(mNext,mBeat===0||(beats===6&&mBeat===3));mQ.push([mBeat,mNext]);
+    mNext+=(beats===6?30:60)/bpm;mBeat=(mBeat+1)%beats;
+  }
+}
+function mVis(){
+  if(!mOn)return;
+  while(mQ.length&&mQ[0][1]<=mctx.currentTime){const b=mQ.shift()[0];
+    document.querySelectorAll('#mDots i').forEach((d,i)=>d.classList.toggle('on',i===b))}
+  requestAnimationFrame(mVis);
+}
+function mStart(){
+  try{mctx=mctx||new (window.AudioContext||window.webkitAudioContext)();mctx.resume();}catch(e){return}
+  mOn=true;mBeat=0;mQ=[];mNext=mctx.currentTime+.06;mSched();mTimer=setInterval(mSched,25);requestAnimationFrame(mVis);
+  $('mStart').textContent='Durdur';
+}
+function mStop(){mOn=false;clearInterval(mTimer);$('mStart').textContent='Başlat';document.querySelectorAll('#mDots i').forEach(d=>d.classList.remove('on'))}
+$('mStart').onclick=()=>mOn?mStop():mStart();
+$('mDown').onclick=()=>setBpm(bpm-1);$('mUp').onclick=()=>setBpm(bpm+1);
+$('mRange').oninput=e=>setBpm(+e.target.value);
+$('mMeter').onclick=e=>{const b=e.target.closest('button');if(!b)return;beats=+b.dataset.n;store.set('beats',beats);mBeat=0;mDraw()};
+$('mTap').onclick=()=>{const t=performance.now();taps=taps.filter(x=>t-x<2500);taps.push(t);
+  if(taps.length>1){const d=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/d)}};
+mDraw();
+
+/* ---------- akor kütüphanesi ---------- */
+// perde dizisi kalın telden ince tele; x = çalınmaz; üçüncü değer barre perdesi
+const CH={
+  gtr:{name:'Gitar',tune:[40,45,50,55,59,64],list:[
+    ['C','x32010'],['D','xx0232'],['E','022100'],['F','133211',1],['G','320003'],['A','x02220'],['B','x24442',2],['Bb','x13331',1],
+    ['Cm','x35543',3],['Dm','xx0231'],['Em','022000'],['Fm','133111',1],['F#m','244222',2],['Gm','355333',3],['Am','x02210'],['Bm','x24432',2],
+    ['C7','x32310'],['D7','xx0212'],['E7','020100'],['G7','320001'],['A7','x02020'],['B7','x21202'],
+    ['Cmaj7','x32000'],['Fmaj7','xx3210'],['Dm7','xx0211'],['Em7','022030'],['Am7','x02010'],
+    ['Dsus2','xx0230'],['Dsus4','xx0233'],['Asus2','x02200'],['Asus4','x02230']]},
+  uke:{name:'Ukulele',tune:[67,60,64,69],list:[
+    ['C','0003'],['D','2220'],['E','1402'],['F','2010'],['G','0232'],['A','2100'],['Bb','3211',1],
+    ['Cm','0333'],['Dm','2210'],['Em','0432'],['Fm','1013'],['Gm','0231'],['Am','2000'],['Bm','4222',2],
+    ['C7','0001'],['D7','2223'],['E7','1202'],['F7','2313'],['G7','0212'],['A7','0100'],['B7','2322'],
+    ['Cmaj7','0002'],['Dm7','2213'],['Em7','0202'],['Am7','0000'],
+    ['Dsus2','2200'],['Gsus4','0233']]}
+};
+const ROOT={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
+const TYPE={'':'majör',m:'minör','7':'yedili',maj7:'majör 7',m7:'minör 7',sus2:'sus2',sus4:'sus4'};
+const GRP=[['Majör akorlar',t=>t===''],['Minör akorlar',t=>t==='m'],['Yedili akorlar',t=>/7/.test(t)],['Diğer akorlar',t=>/sus/.test(t)]];
+let cKey=store.get('cInst','gtr');if(!CH[cKey])cKey='gtr';
+const split=n=>{const r=n.match(/^([A-G])([#b]?)(.*)$/);return[r[1],r[2],r[3]]};
+function trName(n){const[r,a,t]=split(n);return`${ROOT[r]}${a==='#'?'#':a==='b'?' bemol':''} ${TYPE[t]||t}`}
+function diagram(fr,bar){
+  const f=[...fr].map(c=>c==='x'?-1:+c),n=f.length,gap=18,top=22,left=16,W=left*2+(n-1)*gap,rows=4,rh=18;
+  const pressed=f.filter(x=>x>0),mx=Math.max(0,...pressed),base=mx<=4?1:Math.min(...pressed);
+  let h=`<svg viewBox="0 0 ${W} ${top+rows*rh+6}" aria-hidden="true">`;
+  for(let r=0;r<=rows;r++)h+=`<line class="${r===0&&base===1?'cn':'cf'}" x1="${left}" y1="${top+r*rh}" x2="${left+(n-1)*gap}" y2="${top+r*rh}"/>`;
+  for(let i=0;i<n;i++)h+=`<line class="cs" x1="${left+i*gap}" y1="${top}" x2="${left+i*gap}" y2="${top+rows*rh}"/>`;
+  if(base>1)h+=`<text class="ct" x="2" y="${top+rh*.7}">${base}</text>`;
+  const y=v=>top+(v-base+.5)*rh;
+  if(bar){const ix=f.map((v,i)=>v===bar?i:-1).filter(i=>i>=0),a=Math.min(...ix),b=Math.max(...ix);
+    h+=`<rect class="cd" x="${left+a*gap-6}" y="${y(bar)-6}" width="${(b-a)*gap+12}" height="12" rx="6"/>`}
+  f.forEach((v,i)=>{const x=left+i*gap;
+    if(v<0)h+=`<path class="cx" d="M${x-4} 6l8 8M${x+4} 6l-8 8"/>`;
+    else if(v===0)h+=`<circle class="cx" cx="${x}" cy="10" r="4.5"/>`;
+    else if(v!==bar)h+=`<circle class="cd" cx="${x}" cy="${y(v)}" r="6"/>`});
+  return h+'</svg>';
+}
+function cDraw(){
+  $('cInst').innerHTML=Object.entries(CH).map(([k,v])=>`<button aria-pressed="${k===cKey}" data-k="${k}">${v.name}</button>`).join('');
+  const L=CH[cKey].list;
+  $('cList').innerHTML=GRP.map(([title,fn])=>{const items=L.filter(c=>fn(split(c[0])[2]));if(!items.length)return'';
+    return`<div class="cgrp"><h3>${title}</h3><div class="cgrid">${items.map(c=>`<button class="chord" data-c="${c[0]}" aria-label="${trName(c[0])} akoru, sesini çal"><b>${c[0]}</b><small>${trName(c[0])}</small>${diagram(c[1],c[2])}</button>`).join('')}</div></div>`}).join('');
+}
+function strum(fr,tune){
+  try{tctx=tctx||new (window.AudioContext||window.webkitAudioContext)();tctx.resume&&tctx.resume();
+    const t0=tctx.currentTime;[...fr].forEach((c,i)=>{if(c==='x')return;
+      const t=t0+i*.035,o=tctx.createOscillator(),lp=tctx.createBiquadFilter(),g=tctx.createGain(),f=freqOf(tune[i]+(+c));
+      o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(5000,f*8),t);lp.frequency.exponentialRampToValueAtTime(Math.max(300,f*1.5),t+1);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+2);
+      o.connect(lp).connect(g).connect(tctx.destination);o.start(t);o.stop(t+2.1)})}catch(e){}
+}
+$('cInst').onclick=e=>{const b=e.target.closest('button');if(!b)return;cKey=b.dataset.k;store.set('cInst',cKey);cDraw()};
+$('cList').onclick=e=>{const b=e.target.closest('.chord');if(!b)return;const c=CH[cKey].list.find(x=>x[0]===b.dataset.c);
+  document.querySelectorAll('.chord.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');strum(c[1],CH[cKey].tune)};
+cDraw();
+
 /* sayfalar arası geçiş */
-const VIEWS=['home','akort','videolar','kod'];
+const VIEWS=['home','akort','metronom','akorlar','videolar','kod'];
 function route(){
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';
   for(const x of VIEWS)$('v-'+x).hidden=x!==v;
@@ -370,6 +523,7 @@ function route(){
   document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v||(v==='kod'&&a.dataset.v==='videolar')));
   document.querySelectorAll('.tabs a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
   if(v!=='akort'&&running)stop();
+  if(v!=='metronom'&&mOn)mStop();
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
