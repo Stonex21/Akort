@@ -40,6 +40,9 @@ svg{display:block;width:100%;height:auto;max-height:46vh}
 .lbl{fill:var(--mut);font-size:13px;font-family:inherit}
 .note{font-size:84px;font-weight:800;line-height:1;margin-top:-6px;letter-spacing:-.03em}
 .note sub{font-size:28px;font-weight:600;color:var(--mut);vertical-align:baseline;margin-left:2px}
+.note.stale{opacity:.35}
+.lvl{height:6px;border-radius:3px;background:var(--line);margin:14px auto 0;max-width:220px;overflow:hidden}
+.lvl i{display:block;height:100%;width:0;background:var(--acc);transition:width .1s}
 .hint{font-size:20px;font-weight:700;margin-top:10px;min-height:30px}
 .dial.ok .hint{color:var(--ok)}
 .meta{color:var(--mut);font-size:14px;margin-top:2px;font-variant-numeric:tabular-nums}
@@ -82,6 +85,7 @@ footer{margin-top:auto;color:var(--mut);font-size:13px;text-align:center}
     <div class="note" id="note">–</div>
     <div class="hint" id="hint">Teli çal</div>
     <div class="meta" id="meta">&nbsp;</div>
+    <div class="lvl" title="Mikrofon seviyesi"><i id="lvl"></i></div>
   </section>
 
   <div class="strings" id="strings"></div>
@@ -183,11 +187,19 @@ function yin(b,sr,minF,maxF){
   const d=new Float32Array(tMax+2);
   for(let t=1;t<=tMax+1;t++){let s=0;for(let i=0;i<W;i++){const x=b[i]-b[i+t];s+=x*x}d[t]=s}
   let run=0;d[0]=1;for(let t=1;t<=tMax+1;t++){run+=d[t];d[t]=run?d[t]*t/run:1}
-  let tau=-1;
-  for(let t=tMin;t<=tMax;t++){if(d[t]<.15){while(t+1<=tMax&&d[t+1]<d[t])t++;tau=t;break}}
-  if(tau<0)return null;
+  let tau=-1,best=1,bt=-1;
+  for(let t=tMin;t<=tMax;t++){
+    if(d[t]<best){best=d[t];bt=t}
+    if(d[t]<.15){while(t+1<=tMax&&d[t+1]<d[t])t++;tau=t;break}
+  }
+  if(tau<0){
+    if(best>.4)return null;            // gerçekten ses yok ya da çok gürültülü
+    tau=bt;                            // zayıf ama kullanılabilir sinyal
+    const h=Math.round(bt/2);          // bir oktav aşağı hatasını önle
+    if(h>=tMin){let m=h;for(let t=h-2;t<=h+2;t++)if(d[t]<d[m])m=t;if(d[m]<best+.08)tau=m}
+  }
   const a=d[tau-1],c=d[tau+1],bb=d[tau],den=a-2*bb+c,sh=den?(a-c)/(2*den):0;
-  return sr/(tau+(Math.abs(sh)<1?sh:0));
+  return{f:sr/(tau+(Math.abs(sh)<1?sh:0)),q:1-bb};
 }
 
 function range(){
@@ -196,42 +208,57 @@ function range(){
   return[freqOf(lo-5),freqOf(hi+7)];
 }
 
-function feed(f){
-  if(!f){hist=[];cur=null;return}
-  const m=12*Math.log2(f/a4)+69;
-  if(hist.length&&Math.abs(m-hist[hist.length-1])>.7)hist=[];
-  hist.push(m);if(hist.length>5)hist.shift();
+/* okunan sesi yumuşat, son değeri tut */
+const HOLD=2500;
+let sm=null,pend=0,lastGood=0;
+function near(x){return lock!=null?Math.abs(x-lock):Math.min(...inst.s.map(q=>Math.abs(q-x)))}
+function feed(r,now){
+  if(!r){if(cur&&!cur.stale&&now-lastGood>HOLD)cur.stale=true;return}
+  let m=12*Math.log2(r.f/a4)+69;
+  if(inst.s.length){ // telefon mikrofonu kalın sesleri zayıf alır; oktav kaymasını düzelt
+    let bm=m;for(const x of[m-12,m+12])if(near(bm)>1.5&&near(x)<near(bm)-.5)bm=x;m=bm}
+  if(hist.length){
+    const med0=[...hist].sort((x,y)=>x-y)[hist.length>>1];
+    if(Math.abs(m-med0)>.6){if(++pend<3)return;hist=[];sm=null}
+  }
+  pend=0;hist.push(m);if(hist.length>7)hist.shift();
   const med=[...hist].sort((x,y)=>x-y)[hist.length>>1];
-  let str=null,ref=Math.round(med);
-  if(inst.s.length){str=lock!=null?lock:inst.s.reduce((p,q)=>Math.abs(q-med)<Math.abs(p-med)?q:p);ref=str}
-  cur={m:med,ref,str,cents:(med-ref)*100,f:a4*Math.pow(2,(med-69)/12)};
+  sm=sm==null?med:sm*.7+med*.3;
+  let str=null,ref=Math.round(sm);
+  if(inst.s.length){str=lock!=null?lock:inst.s.reduce((p,q)=>Math.abs(q-sm)<Math.abs(p-sm)?q:p);ref=str}
+  cur={m:sm,ref,str,cents:(sm-ref)*100,f:a4*Math.pow(2,(sm-69)/12),stale:false};lastGood=now;
 }
 
 function render(now){
-  const dial=$('dial');
-  if(!cur){$('note').innerHTML='–';$('hint').textContent=running?'Teli çal':'Mikrofonu aç';$('meta').innerHTML='&nbsp;';
+  const dial=$('dial'),note=$('note');
+  if(!cur){note.innerHTML='–';note.classList.remove('stale');$('hint').textContent=running?'Teli çal':'Mikrofonu aç';$('meta').innerHTML='&nbsp;';
     dial.classList.remove('ok');okSince=0;target=0;}
-  else{
-    const c=cur.cents;target=ang(c);
-    $('note').innerHTML=`${nm(cur.ref)}<sub>${oct(cur.ref)}</sub>`;
+  else if(cur.stale){
+    note.classList.add('stale');$('hint').textContent='Teli tekrar çal';
+    dial.classList.remove('ok');okSince=0;target=0;
+  }else{
+    const c=cur.cents;target=ang(c);note.classList.remove('stale');
+    note.innerHTML=`${nm(cur.ref)}<sub>${oct(cur.ref)}</sub>`;
     const ok=Math.abs(c)<5;
     $('hint').textContent=ok?'Tamam, akortlu':Math.abs(c)>50?(c<0?'Çok pes, teli sık':'Çok tiz, teli gevşet'):(c<0?'Pes, teli biraz sık':'Tiz, teli biraz gevşet');
     $('meta').textContent=`${cur.f.toFixed(1)} Hz · ${c>0?'+':''}${c.toFixed(0)} cent${demo?' · demo':''}`;
     dial.classList.toggle('ok',ok);
     if(ok){okSince=okSince||now;if(cur.str!=null&&now-okSince>600&&!done.has(cur.str)){done.add(cur.str);drawStrings()}}else okSince=0;
   }
-  shown+=(target-shown)*.25;
+  shown+=(target-shown)*.18;
   $('needle').setAttribute('transform',`rotate(${shown.toFixed(2)} 150 160)`);
 }
 
-let lastStr;
+let lastStr,floor=.002;
 function loop(now){
   if(!running)return;
-  if(now-lastCalc>55){lastCalc=now;
-    if(demo)feed(demoFreq(now));
+  if(now-lastCalc>50){lastCalc=now;
+    if(demo){feed({f:demoFreq(now),q:1},now);$('lvl').style.width='60%'}
     else{an.getFloatTimeDomainData(buf);let r=0;for(let i=0;i<buf.length;i++)r+=buf[i]*buf[i];r=Math.sqrt(r/buf.length);
-      if(r<.008)feed(null);else{const[lo,hi]=range();feed(yin(buf,ctx.sampleRate,lo,hi))}}
-    const s=cur&&cur.str;if(s!==lastStr){lastStr=s;drawStrings()}
+      floor=r<floor?floor*.8+r*.2:floor*1.002;            // ortam gürültüsünü öğren
+      $('lvl').style.width=Math.min(100,Math.sqrt(r/.08)*100).toFixed(0)+'%';
+      if(r<Math.max(.0008,floor*2))feed(null,now);else{const[lo,hi]=range();feed(yin(buf,ctx.sampleRate,lo,hi),now)}}
+    const s=cur&&!cur.stale?cur.str:null;if(s!==lastStr){lastStr=s;drawStrings()}
   }
   render(now);requestAnimationFrame(loop);
 }
@@ -254,7 +281,8 @@ async function start(){
     const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
     ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
     an=ctx.createAnalyser();an.fftSize=4096;buf=new Float32Array(an.fftSize);
-    ctx.createMediaStreamSource(stream).connect(an);ctx._stream=stream;
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;
+    ctx.createMediaStreamSource(stream).connect(lp).connect(an);ctx._stream=stream;
     demo=false;$('msg').hidden=true;go();
     try{navigator.wakeLock&&(window._wl=await navigator.wakeLock.request('screen'))}catch(e){}
   }catch(e){
@@ -263,7 +291,7 @@ async function start(){
   }
 }
 function go(){running=true;$('start').textContent=demo?'Demoyu durdur':'Durdur';requestAnimationFrame(loop)}
-function stop(){running=false;cur=null;hist=[];
+function stop(){running=false;cur=null;hist=[];sm=null;pend=0;$('lvl').style.width='0';
   try{ctx&&ctx._stream&&ctx._stream.getTracks().forEach(t=>t.stop());ctx&&ctx.close()}catch(e){}
   try{window._wl&&window._wl.release()}catch(e){}
   ctx=null;demo=false;shown=0;target=0;$('start').textContent='Mikrofonu aç ve akort et';render(performance.now())}
