@@ -244,7 +244,7 @@ const store={get(k,d){try{const v=localStorage.getItem('akort.'+k);return v==nul
 
 let a4=store.get('a4',440), useSol=store.get('sol',true), inst=INST.find(i=>i.id===store.get('inst','gtr'))||INST[1];
 let lock=null, done=new Set(), okSince=0;
-let ctx=null, an=null, buf=null, running=false, demo=false, lastCalc=0;
+let ctx=null, micSrc=null, micStream=null, an=null, buf=null, running=false, demo=false, lastCalc=0;
 let hist=[], shown=0, target=0, cur=null;
 
 const freqOf=m=>a4*Math.pow(2,(m-69)/12);
@@ -287,10 +287,17 @@ $('names').onclick=()=>{useSol=!useSol;store.set('sol',useSol);$('names').textCo
 $('aDown').onclick=()=>setA4(a4-1);$('aUp').onclick=()=>setA4(a4+1);
 $('names').textContent=useSol?'Do Re Mi':'C D E';setA4(a4);drawInst();
 
+/* tek ortak ses motoru: iPhone birden fazla ses motorunu ve mikrofonla birlikte kullanımı sevmiyor */
+let actx=null;
+function AC(){
+  if(!actx||actx.state==='closed')actx=new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state!=='running')actx.resume().catch(()=>{});
+  return actx;
+}
 /* referans sesi */
 let tctx=null;
 function playTone(f){
-  try{tctx=tctx||new (window.AudioContext||window.webkitAudioContext)();tctx.resume&&tctx.resume();
+  try{tctx=AC();
     const t=tctx.currentTime,o=tctx.createOscillator(),lp=tctx.createBiquadFilter(),g=tctx.createGain();
     o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=Math.min(4000,f*6);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+2.2);
@@ -397,11 +404,12 @@ async function start(){
   if(running){stop();return}
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nomic');
+    ctx=AC();                                   // dokunma anında aç (iPhone için şart)
     const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+    if(ctx.state!=='running')await ctx.resume().catch(()=>{});
     an=ctx.createAnalyser();an.fftSize=4096;buf=new Float32Array(an.fftSize);
     const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;
-    ctx.createMediaStreamSource(stream).connect(lp).connect(an);ctx._stream=stream;
+    micSrc=ctx.createMediaStreamSource(stream);micSrc.connect(lp).connect(an);micStream=stream;
     demo=false;$('msg').hidden=true;go();
     try{navigator.wakeLock&&(window._wl=await navigator.wakeLock.request('screen'))}catch(e){}
   }catch(e){
@@ -411,7 +419,8 @@ async function start(){
 }
 function go(){running=true;$('start').textContent=demo?'Demoyu durdur':'Durdur';requestAnimationFrame(loop)}
 function stop(){running=false;cur=null;hist=[];sm=null;pend=0;$('lvl').style.width='0';
-  try{ctx&&ctx._stream&&ctx._stream.getTracks().forEach(t=>t.stop());ctx&&ctx.close()}catch(e){}
+  try{micStream&&micStream.getTracks().forEach(t=>t.stop());micSrc&&micSrc.disconnect()}catch(e){}
+  micStream=null;micSrc=null;
   try{window._wl&&window._wl.release()}catch(e){}
   ctx=null;demo=false;shown=0;target=0;$('start').textContent='Mikrofonu aç ve akort et';render(performance.now())}
 $('start').onclick=start;
@@ -444,7 +453,7 @@ function mVis(){
   requestAnimationFrame(mVis);
 }
 function mStart(){
-  try{mctx=mctx||new (window.AudioContext||window.webkitAudioContext)();mctx.resume();}catch(e){return}
+  try{mctx=AC();}catch(e){return}
   mOn=true;mBeat=0;mQ=[];mNext=mctx.currentTime+.06;mSched();mTimer=setInterval(mSched,25);requestAnimationFrame(mVis);
   $('mStart').textContent='Durdur';
 }
@@ -502,7 +511,7 @@ function cDraw(){
     return`<div class="cgrp"><h3>${title}</h3><div class="cgrid">${items.map(c=>`<button class="chord" data-c="${c[0]}" aria-label="${trName(c[0])} akoru, sesini çal"><b>${c[0]}</b><small>${trName(c[0])}</small>${diagram(c[1],c[2])}</button>`).join('')}</div></div>`}).join('');
 }
 function strum(fr,tune){
-  try{tctx=tctx||new (window.AudioContext||window.webkitAudioContext)();tctx.resume&&tctx.resume();
+  try{tctx=AC();
     const t0=tctx.currentTime;[...fr].forEach((c,i)=>{if(c==='x')return;
       const t=t0+i*.035,o=tctx.createOscillator(),lp=tctx.createBiquadFilter(),g=tctx.createGain(),f=freqOf(tune[i]+(+c));
       o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(5000,f*8),t);lp.frequency.exponentialRampToValueAtTime(Math.max(300,f*1.5),t+1);
