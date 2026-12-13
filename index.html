@@ -5,206 +5,212 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Akort</title>
 <meta name="claude:search" content="Müzik aleti alan müşteriler için bir uygulama: ana sayfa, mikrofonla çalışan akort aleti metronom, gitar ve ukulele akor kütüphanesi ve sipariş numarası ya da kodla açılan enstrümana özel videolar. Akort aleti gitar, bas gitar, ukulele ve keman için teli dinler ve ibreyle ne kadar pes ya da tiz olduğunu gösterir. Teller tek tek seçilip referans sesi çalınabilir. Koyu zeminli, büyük ibreli, telefon için tasarlanmış bir tuner uygulaması.">
-<meta name="theme-color" content="#12181c">
+<meta name="theme-color" content="#0c0e11">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#eef2f1,#12181c);--card:light-dark(#ffffff,#1b2328);--line:light-dark(#d5dcdb,#2c3a40);
---ink:light-dark(#10171a,#f2f5f4);--mut:light-dark(#5b6a6e,#93a4a9);
---acc:#ff5a3c;--ok:#1fbf6c;--okbg:light-dark(#dff6e9,#143524)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c0e11;--s1:#15181d;--s2:#20242b;--line:#2b3038;--ink:#f3f4f6;--mut:#8b929d;--go:#35e07f;--warn:#ff9d2e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-main{max-width:560px;margin:0 auto;padding:8px 16px calc(96px + env(safe-area-inset-bottom))}
-.view{display:flex;flex-direction:column;gap:16px}.view[hidden]{display:none}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:12px 16px;background:var(--bg)}
-.brand{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.tag{font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:1px 7px}
-.iconbtn{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:28px;line-height:1}
-.iconbtn[hidden]{display:none}
-h2{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
-.hero{background:var(--ink);color:var(--bg);border-radius:24px;padding:28px 22px}
-.hero h1{font-size:40px}.hero p{margin:10px 0 0;font-size:17px;opacity:.85}
-.card{display:flex;align-items:center;gap:16px;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;min-height:84px}
-.card:focus-visible,.tabs a:focus-visible,.link:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.card b{display:block;font-size:18px}.card small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
-.ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--acc);display:grid;place-items:center}
-.ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-.tabs a{flex:1;max-width:180px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600;border-radius:12px}
-.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tabs a[aria-current=page]{color:var(--acc)}
-.empty{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
-.empty p{margin:0 0 10px;color:var(--mut)}.empty p b{color:var(--ink)}
-.link{display:grid;place-items:center;text-decoration:none;margin-top:8px}
-.mut{color:var(--mut);margin:0}
-.vcat{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}.vcat h3{font-size:22px;margin:0}
-.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding-bottom:14px}
-.vcard>b{display:block;font-size:17px;padding:12px 16px 0}.vcard>p{padding:4px 16px 0;font-size:15px}
-.vthumb{display:block;width:100%;aspect-ratio:16/9;position:relative;padding:0;background:#000}
-.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
-.vthumb i{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:var(--acc)}
-.vthumb i::after{content:"";position:absolute;left:28px;top:14px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
-.vcard iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-button:disabled{opacity:.6}
+main{max-width:480px;margin:0 auto;padding:12px 18px calc(84px + env(safe-area-inset-bottom))}
+.view{display:flex;flex-direction:column;gap:14px}
+h2{font-size:24px;margin:4px 0;font-weight:700;letter-spacing:-.01em}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;font-weight:600}
+button:disabled{opacity:.5}
+a{color:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+svg{display:block}
+.mut{color:var(--mut);margin:0;font-size:14px}
+.top{max-width:480px;margin:0 auto;padding:12px 18px 0;display:flex}
+.top:has(#back[hidden]){display:none}
+.iconbtn{width:44px;height:44px;border-radius:22px;background:var(--s2);font-size:26px;line-height:1}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;text-decoration:none}
+.sec{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:14px;background:var(--s2);font-weight:600;font-size:15px;text-decoration:none}
 .wide{width:100%}
-.mcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 16px;text-align:center}
-.dots{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.dots i{width:22px;height:22px;border-radius:50%;background:var(--line);transition:transform .08s}
-.dots i.a{outline:2px solid var(--mut);outline-offset:2px}
-.dots i.on{background:var(--acc);transform:scale(1.25)}
-.bpm{margin-top:18px}.bpm output{display:block;font-size:84px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.bpm span{color:var(--mut);font-size:14px}
-.tname{font-weight:700;font-size:18px;margin-top:6px}
-.mrow{display:flex;align-items:center;gap:12px;margin-top:18px}
-.mrow input{flex:1;accent-color:var(--acc);height:44px}
-.cgrp{margin:8px 0 18px}.cgrp h3{font-size:18px;margin:0 0 10px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
-.chord{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 6px 6px;text-align:center}
-.chord b{display:block;font-size:20px;line-height:1.1}.chord small{display:block;font-size:12px;color:var(--mut);min-height:18px}
-.chord svg{max-height:none;margin-top:4px}
-.chord.on{border-color:var(--acc)}
-.cs{stroke:var(--mut);stroke-width:1.2}.cf{stroke:var(--line);stroke-width:1.5}.cn{stroke:var(--ink);stroke-width:4}
-.cd{fill:var(--ink)}.cx{fill:none;stroke:var(--mut);stroke-width:1.6}.ct{fill:var(--mut);font-size:10px;font-family:inherit}
-@media(max-width:400px){.tabs span{font-size:11px}}
-.form{display:flex;flex-direction:column;gap:10px}
-.form label{font-weight:700}
-.form input{font:inherit;font-size:20px;letter-spacing:.04em;min-height:56px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-.form input:focus{outline:none;border-color:var(--acc)}
-h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
-h1 small{display:block;font-size:13px;font-weight:500;color:var(--mut);letter-spacing:0;margin-top:4px}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.dial{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 12px 20px;text-align:center;transition:background .3s}
-.dial.ok{background:var(--okbg);border-color:var(--ok)}
-svg{display:block;width:100%;height:auto;max-height:46vh}
-.tick{stroke:var(--line);stroke-width:2}.tick.big{stroke:var(--mut);stroke-width:3}
-.zone{stroke:var(--ok);stroke-width:12;fill:none;stroke-linecap:round}
-.arc{stroke:var(--line);stroke-width:12;fill:none;stroke-linecap:round}
-#needle{stroke:var(--acc);stroke-width:6;stroke-linecap:round}
-.dial.ok #needle{stroke:var(--ok)}
-#hub{fill:var(--acc)}.dial.ok #hub{fill:var(--ok)}
-.lbl{fill:var(--mut);font-size:13px;font-family:inherit}
-.note{font-size:84px;font-weight:800;line-height:1;margin-top:-6px;letter-spacing:-.03em}
-.note sub{font-size:28px;font-weight:600;color:var(--mut);vertical-align:baseline;margin-left:2px}
-.note.stale{opacity:.35}
-.lvl{height:6px;border-radius:3px;background:var(--line);margin:14px auto 0;max-width:220px;overflow:hidden}
-.lvl i{display:block;height:100%;width:0;background:var(--acc);transition:width .1s}
-.hint{font-size:20px;font-weight:700;margin-top:10px;min-height:30px}
-.dial.ok .hint{color:var(--ok)}
-.meta{color:var(--mut);font-size:14px;margin-top:2px;font-variant-numeric:tabular-nums}
-.strings{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:8px}
-.strings button{min-height:64px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
-.strings b{font-size:18px}.strings span{font-size:12px;color:var(--mut)}
-.strings button.cur{border:2px solid var(--acc)}
-.strings button.done{background:var(--okbg);border-color:var(--ok)}
-.strings button.done::after{content:"✓";position:absolute;top:4px;right:7px;font-size:12px;color:var(--ok);font-weight:800}
-.strings button.lock{background:var(--ink);color:var(--bg)}.strings button.lock span{color:inherit;opacity:.7}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mut);font-size:14px}
-.row h2{color:var(--ink)}
-.big{width:100%;min-height:56px;border-radius:16px;background:var(--acc);color:#fff;font-weight:700;font-size:18px}
-.sec{white-space:nowrap;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.link{display:flex;justify-content:center;text-decoration:none}
+/* alt menü */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.tabs a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#5d646e;text-decoration:none;font-size:11px;font-weight:600}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{color:var(--ink)}
+/* akort */
+#v-akort{gap:6px}
+.abar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.abar select{appearance:none;background:var(--s1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238b929d' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;border:0;border-radius:12px;min-height:42px;padding:0 36px 0 14px;font-weight:700;font-size:15px;max-width:60%;text-overflow:ellipsis}
+.tools{display:flex;gap:8px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mut);min-height:42px}
+.sw i{width:40px;height:24px;border-radius:12px;background:var(--s2);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff;transition:transform .2s}
+.sw[aria-checked=true] i{background:var(--go)}.sw[aria-checked=true] i::after{transform:translateX(16px)}
+.gear{width:42px;height:42px;border-radius:12px;background:var(--s1);display:grid;place-items:center}
+.gear svg{width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round}
+.panel{background:var(--s1);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .step{display:flex;align-items:center;gap:6px}
-.step button{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:20px;font-weight:700}
-.step output{min-width:64px;text-align:center;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
-.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px}
-.msg[hidden]{display:none}
+.step button{width:38px;height:38px;border-radius:19px;background:var(--s2);font-size:20px}
+.step output{min-width:66px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.dial{text-align:center;padding-top:6px}
+.note{font-size:76px;font-weight:700;line-height:1;height:76px;letter-spacing:-.04em}
+.note sub{font-size:20px;color:var(--mut);vertical-align:baseline;margin-left:3px;letter-spacing:0}
+.note.stale{opacity:.35}
+.note.idle{color:var(--line)}
+.dial.ok .note{color:var(--go)}
+.hint{font-size:16px;font-weight:600;min-height:24px;color:var(--warn)}
+.hint.calm{color:var(--mut)}
+.dial.ok .hint{color:var(--go)}
+.meta{font-size:12px;color:var(--mut);min-height:18px;font-variant-numeric:tabular-nums}
+#gauge{width:100%;height:clamp(96px,15vh,130px);margin-top:2px}
+#gauge .g{stroke:#1c2026;stroke-width:1}
+#gauge .g.h{stroke:#2b3038}
+#gauge .c{stroke:#4a515c;stroke-width:2}
+#gauge text{fill:var(--mut);font-size:18px;font-family:inherit}
+#trail{fill:none;stroke:var(--warn);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+#ball circle{fill:var(--bg);stroke:var(--warn);stroke-width:3}
+#ball text{fill:var(--ink);font-size:15px;font-weight:700;text-anchor:middle}
+.dial.ok #ball circle{fill:var(--go);stroke:var(--go)}.dial.ok #ball text{fill:#06140b}
+.dial.ok #trail{stroke:var(--go)}
+#ball.off circle{stroke:#4a515c}
+.lvl{height:3px;border-radius:2px;margin:0 auto;width:120px;overflow:hidden;background:var(--s1)}
+.lvl i{display:block;height:100%;width:0;background:var(--go);transition:width .1s}
+#head{width:100%;height:clamp(230px,37vh,340px);touch-action:manipulation}
+#head .peg{cursor:pointer}
+#head .peg circle{fill:var(--s2);stroke:var(--line);stroke-width:1.5;transition:fill .2s,stroke .2s}
+#head .peg text{fill:var(--ink);font-size:19px;font-weight:700;text-anchor:middle;font-family:inherit}
+#head .peg.cur circle,#head .peg.lock circle{fill:var(--ink);stroke:var(--ink)}
+#head .peg.cur text,#head .peg.lock text{fill:var(--bg)}
+#head .peg.done circle{stroke:var(--go);stroke-width:3}
+#head .peg.done:not(.cur):not(.lock) text{fill:var(--go)}
+#head .str{fill:none;stroke:#cfd3d9;stroke-linejoin:round}
+#head .str.on{stroke:var(--go);animation:vib .06s linear infinite alternate}
+@keyframes vib{from{transform:translateX(-.9px)}to{transform:translateX(.9px)}}
+.msg{background:var(--s1);border-radius:14px;padding:14px 16px;font-size:14px}
 .msg p{margin:0 0 10px}
-.demo{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:middle}
-footer{color:var(--mut);font-size:13px;text-align:center}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* metronom */
+.mbig{text-align:center;padding:26px 0 0}
+.mbig output{display:block;font-size:150px;font-weight:200;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.mbig span{color:var(--mut);font-size:13px;letter-spacing:.14em}
+.tname{text-align:center;color:var(--mut);font-size:15px;min-height:22px}
+.dots{display:flex;gap:8px;margin:14px 0}
+.dots i{flex:1;height:44px;border-radius:8px;background:var(--s1);transition:background .06s}
+.dots i.a{background:var(--s2)}
+.dots i.on{background:var(--ink)}.dots i.a.on{background:var(--go)}
+.mrow{display:flex;align-items:center;gap:14px}
+.mrow input{flex:1;height:44px;accent-color:var(--ink)}
+.seg{display:flex;background:var(--s1);border-radius:14px;padding:4px}
+.seg button{flex:1;min-height:40px;border-radius:11px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--s2);color:var(--ink)}
+.play{display:flex;gap:12px}
+.play .sec{flex:none;min-height:60px}
+.play .big{flex:1;min-height:60px;background:var(--go);color:#06140b}
+/* akorlar */
+.sheet{background:var(--s1);border-radius:18px;padding:16px;display:flex;align-items:center;gap:16px}
+.sheet svg{width:44%;height:auto;flex:none}
+.sheet div{flex:1;display:flex;flex-direction:column;gap:2px}
+.sheet b{font-size:40px;line-height:1.1}.sheet small{color:var(--mut)}
+.sheet .big{margin-top:12px;min-height:44px;font-size:15px}
+.cgrp h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:10px 0 8px;font-weight:700}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.chord{background:var(--s1);border:1.5px solid transparent;border-radius:14px;padding:10px 6px 4px;text-align:center}
+.chord b{display:block;font-size:19px;line-height:1.1}.chord small{display:none}
+.chord svg{width:100%;height:auto;margin-top:4px}
+.chord.on{border-color:var(--go)}
+.cs{stroke:#59606b;stroke-width:1.2}.cf{stroke:#39404a;stroke-width:1.5}.cn{stroke:var(--ink);stroke-width:4}
+.cd{fill:var(--ink)}.cx{fill:none;stroke:var(--mut);stroke-width:1.6}.ct{fill:var(--mut);font-size:10px;font-family:inherit}
+/* videolar, kod, gizlilik */
+.empty{background:var(--s1);border-radius:18px;padding:24px 20px;text-align:center}
+.empty p{margin:0 0 12px;color:var(--mut)}.empty p b{color:var(--ink)}
+.vcat{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}.vcat h3{font-size:18px;margin:0}
+.vcard{background:var(--s1);border-radius:16px;overflow:hidden;padding-bottom:14px}
+.vcard>b{display:block;font-size:16px;padding:12px 16px 0}.vcard>p{padding:4px 16px 0}
+.vthumb{display:block;width:100%;aspect-ratio:16/9;position:relative;background:#000}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vthumb i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:28px;background:#fff}
+.vthumb i::after{content:"";position:absolute;left:22px;top:18px;border-style:solid;border-width:10px 0 10px 15px;border-color:transparent transparent transparent #000}
+.vcard iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.form{display:flex;flex-direction:column;gap:12px}
+.form label{font-weight:600}
+.form input{font-size:20px;letter-spacing:.04em;min-height:56px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--s1)}
+.form input:focus{outline:none;border-color:var(--go)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <button id="back" class="iconbtn" aria-label="Geri" hidden>‹</button>
-  <b class="brand">Akort</b>
-  <span class="tag">Deneme</span>
 </header>
 <main>
-  <section class="view" id="v-home">
-    <div class="hero">
-      <h1>Hoş geldin</h1>
-      <p>Enstrümanın için gereken her şey burada: akort, videolar ve ipuçları.</p>
-    </div>
-    <a class="card" href="#akort"><i class="ic"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16 15 9"/></svg></i><span><b>Akort et</b><small>Gitar, bağlama, bas, ukulele, keman</small></span></a>
-    <a class="card" href="#metronom"><i class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="m12 15 5-8"/></svg></i><span><b>Metronom</b><small>Tempoda kal, ritmini geliştir</small></span></a>
-    <a class="card" href="#akorlar"><i class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M9 3v18M15 3v18"/><circle cx="12" cy="12" r="1.5"/></svg></i><span><b>Akor kütüphanesi</b><small>Gitar ve ukulele akor şemaları</small></span></a>
-    <a class="card" href="#videolar"><i class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></i><span><b>Videolarım</b><small>Enstrümanına özel dersler ve ipuçları</small></span></a>
-    <a class="card" href="#kod"><i class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h.01M11 12h.01M15 12h2"/></svg></i><span><b>Sipariş veya kod gir</b><small>Satın aldığın ürünün videolarını aç</small></span></a>
-  </section>
-
-  <section class="view" id="v-akort" hidden>
-  <div class="row"><h2>Akort</h2><button class="sec" id="names" aria-label="Nota adlandırmasını değiştir">Do Re Mi</button></div>
-
-  <nav class="chips" id="inst" aria-label="Enstrüman"></nav>
-
-  <section class="dial" id="dial" aria-live="polite">
-    <svg viewBox="0 0 300 175" aria-hidden="true">
-      <g id="ticks"></g>
-      <line id="needle" x1="150" y1="160" x2="150" y2="40"/>
-      <circle id="hub" cx="150" cy="160" r="9"/>
-    </svg>
-    <div class="note" id="note">–</div>
-    <div class="hint" id="hint">Teli çal</div>
-    <div class="meta" id="meta">&nbsp;</div>
-    <div class="lvl" title="Mikrofon seviyesi"><i id="lvl"></i></div>
-  </section>
-
-  <div class="strings" id="strings"></div>
-  <div class="row" id="autoRow">
-    <span id="modeTxt">Otomatik tel algılama açık</span>
-    <button class="sec" id="auto" hidden>Otomatiğe dön</button>
-  </div>
-
-  <div class="msg" id="msg" hidden></div>
-  <button class="big" id="start">Mikrofonu aç ve akort et</button>
-
-  <div class="row">
-    <span>La (A4) ayarı</span>
-    <div class="step">
-      <button id="aDown" aria-label="A4 frekansını düşür">−</button>
-      <output id="aVal">440 Hz</output>
-      <button id="aUp" aria-label="A4 frekansını artır">+</button>
-    </div>
-  </div>
-
-  <footer>Tele dokun, referans sesini dinle.</footer>
-</section>
-
-  <section class="view" id="v-metronom" hidden>
-    <h2>Metronom</h2>
-    <div class="mcard">
-      <div class="dots" id="mDots"></div>
-      <div class="bpm"><output id="mBpm">100</output><span>vuruş / dakika</span></div>
-      <div class="tname" id="mName">Andante</div>
-      <div class="mrow">
-        <button class="iconbtn" id="mDown" aria-label="Tempoyu azalt">−</button>
-        <input type="range" id="mRange" min="40" max="240" value="100" aria-label="Tempo">
-        <button class="iconbtn" id="mUp" aria-label="Tempoyu artır">+</button>
+  <section class="view" id="v-akort">
+    <div class="abar">
+      <select id="inst" aria-label="Enstrüman"></select>
+      <div class="tools">
+        <button class="sw" id="auto" role="switch" aria-checked="true">OTO<i></i></button>
+        <button class="gear" id="gear" aria-label="Ayarlar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/></svg></button>
       </div>
     </div>
-    <div class="row"><span>Ölçü</span><nav class="chips" id="mMeter" aria-label="Ölçü"></nav></div>
-    <button class="sec wide" id="mTap">Tempoyu dokunarak bul</button>
-    <button class="big" id="mStart">Başlat</button>
+    <div class="panel" id="panel" hidden>
+      <button class="sec" id="names" aria-label="Nota adlandırmasını değiştir">Do Re Mi</button>
+      <div class="step">
+        <button id="aDown" aria-label="La frekansını düşür">−</button>
+        <output id="aVal">440 Hz</output>
+        <button id="aUp" aria-label="La frekansını artır">+</button>
+      </div>
+    </div>
+    <section class="dial" id="dial" aria-live="polite">
+      <div class="note idle" id="note">–</div>
+      <div class="hint calm" id="hint">Mikrofonu aç</div>
+      <div class="meta" id="meta">&nbsp;</div>
+      <svg id="gauge" viewBox="0 0 360 130" aria-hidden="true">
+        <g id="grid"></g>
+        <line class="c" x1="180" y1="0" x2="180" y2="130"/>
+        <text x="2" y="30">♭</text><text x="346" y="30">♯</text>
+        <polyline id="trail" points=""/>
+        <g id="ball" class="off" transform="translate(180 24)"><circle r="22"/><text id="cent" y="5">0</text></g>
+      </svg>
+      <div class="lvl" title="Mikrofon seviyesi"><i id="lvl"></i></div>
+    </section>
+    <svg id="head" viewBox="0 0 360 330" aria-label="Teller"></svg>
+    <div class="msg" id="msg" hidden></div>
+    <button class="big" id="start">Mikrofonu aç</button>
+  </section>
+
+  <section class="view" id="v-metronom" hidden>
+    <div class="mbig"><output id="mBpm">100</output><span>BPM</span></div>
+    <div class="tname" id="mName">Andante</div>
+    <div class="dots" id="mDots"></div>
+    <div class="mrow">
+      <button class="iconbtn" id="mDown" aria-label="Tempoyu azalt">−</button>
+      <input type="range" id="mRange" min="40" max="240" value="100" aria-label="Tempo">
+      <button class="iconbtn" id="mUp" aria-label="Tempoyu artır">+</button>
+    </div>
+    <nav class="seg" id="mMeter" aria-label="Ölçü"></nav>
+    <div class="play"><button class="sec" id="mTap">Dokun, tempo bul</button><button class="big" id="mStart">Başlat</button></div>
   </section>
 
   <section class="view" id="v-akorlar" hidden>
-    <h2>Akor kütüphanesi</h2>
-    <nav class="chips" id="cInst" aria-label="Enstrüman"></nav>
-    <p class="mut">Akora dokun, sesini dinle. Siyah noktalar parmaklarının basacağı yerleri, ✕ çalınmayan teli, ○ boş çalınan teli gösterir.</p>
+    <nav class="seg" id="cInst" aria-label="Enstrüman"></nav>
+    <div class="sheet" id="cBig"></div>
     <div id="cList"></div>
   </section>
 
+  <section class="view" id="v-gizlilik" hidden>
+    <h2>Gizlilik ve KVKK</h2>
+    <div id="privacyText" style="white-space:pre-line" hidden></div>
+    <div id="privacyDefault">
+      <p>Uygulama üyelik, ad, telefon, e-posta ya da adres istemez.</p>
+      <p><b>Telefonunda kalanlar:</b> ayarların, girdiğin kodlar ve açılan video listesi.</p>
+      <p><b>Kod ya da sipariş numarası girince sunucuya gidenler:</b> yazdığın numara, bu uygulama için üretilen rastgele bir cihaz numarası ve telefonunun türü (iOS ya da Android). Sunucu ayrıca güvenlik için IP adresi ve istek zamanı gibi kayıtlar tutar.</p>
+      <p><b>Mikrofon:</b> yalnızca akort sırasında kullanılır. Ses telefonunda işlenir, kaydedilmez ve gönderilmez.</p>
+      <p><b>YouTube:</b> video listesindeki kapak resimleri ve videolar YouTube'dan gelir. Bunlar açılınca Google'ın gizlilik kuralları da geçerli olur.</p>
+    </div>
+  </section>
+
   <section class="view" id="v-videolar" hidden>
-    <h2>Videolarım</h2>
+    <h2>Dersler</h2>
     <div class="empty" id="vEmpty">
       <p><b>Henüz açılmış videon yok.</b></p>
       <p>Sipariş numaranı ya da sana verilen kodu gir, aldığın enstrümana özel videolar burada açılsın.</p>
@@ -212,6 +218,8 @@ footer{color:var(--mut);font-size:13px;text-align:center}
     </div>
     <div id="vList"></div>
     <a class="sec wide link" id="vMore" href="#kod" hidden>Başka bir kod gir</a>
+    <div class="wa" hidden><a class="sec wide link" target="_blank" rel="noopener">Sorun mu var? WhatsApp'tan yaz</a></div>
+    <a class="mut link" href="#gizlilik">Gizlilik ve KVKK</a>
   </section>
 
   <section class="view" id="v-kod" hidden>
@@ -223,14 +231,14 @@ footer{color:var(--mut);font-size:13px;text-align:center}
       <button class="big" type="submit">Videoları aç</button>
     </form>
     <div class="msg" id="kodMsg" hidden></div>
+    <div class="wa" hidden><a class="sec wide link" target="_blank" rel="noopener">Sorun mu var? WhatsApp'tan yaz</a></div>
   </section>
 </main>
 <nav class="tabs" aria-label="Menü">
-  <a href="#" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Ana sayfa</span></a>
-  <a href="#akort" data-v="akort"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16 15 9"/></svg><span>Akort</span></a>
+  <a href="#akort" data-v="akort"><svg viewBox="0 0 24 24"><path d="M8 3v7a4 4 0 0 0 8 0V3M12 14v7"/></svg><span>Akort</span></a>
   <a href="#metronom" data-v="metronom"><svg viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="m12 15 5-8"/></svg><span>Metronom</span></a>
-  <a href="#akorlar" data-v="akorlar"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M9 3v18M15 3v18"/><circle cx="12" cy="12" r="1.5"/></svg><span>Akorlar</span></a>
-  <a href="#videolar" data-v="videolar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Videolarım</span></a>
+  <a href="#akorlar" data-v="akorlar"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M9 3v18M15 3v18"/></svg><span>Akorlar</span></a>
+  <a href="#videolar" data-v="videolar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Dersler</span></a>
 </nav>
 
 <script>
@@ -250,8 +258,11 @@ const INST=[
 ];
 const pcd=(x,q)=>x-q-12*Math.round((x-q)/12); // en yakın oktavdaki fark
 const $=id=>document.getElementById(id);
-/* Yönetim panelinin adresi. Hosting hazır olunca buraya yazılacak, örnek: 'https://panel.alanadin.com' */
-const API_DEFAULT='';
+/* Yönetim panelinin adresi. Hosting hazır olunca API_YAYIN'a yazılacak, örnek: 'https://panel.alanadin.com' */
+const API_YAYIN='';
+/* Bilgisayarda ya da ev ağında denerken panel aynı makinede 8001 portunda aranır */
+const YEREL=location.protocol==='http:'&&/^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
+const API_DEFAULT=YEREL?'http://'+location.hostname+':8001':API_YAYIN;
 const store={get(k,d){try{const v=localStorage.getItem('akort.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('akort.'+k,JSON.stringify(v))}catch(e){}}};
 
@@ -267,38 +278,57 @@ const freqOf=m=>a4*Math.pow(2,(m-69)/12);
 const nm=m=>(useSol?SOL:LET)[((m%12)+12)%12];
 const oct=m=>Math.floor(m/12)-1;
 
-/* kadran */
-const ang=c=>Math.max(-50,Math.min(50,c))*1.2; // ±50 cent → ±60°
-function pt(deg,r){const a=(deg-90)*Math.PI/180;return[150+r*Math.cos(a),160+r*Math.sin(a)]}
-function arc(d1,d2,r){const[x1,y1]=pt(d1,r),[x2,y2]=pt(d2,r);return`M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}`}
-(function(){let h=`<path class="arc" d="${arc(-60,60,128)}"/><path class="zone" d="${arc(-6,6,128)}"/>`;
-  for(let c=-50;c<=50;c+=5){const big=c%25===0,[x1,y1]=pt(ang(c),112),[x2,y2]=pt(ang(c),big?96:104);
-    h+=`<line class="tick${big?' big':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
-    if(big&&c){const[x,y]=pt(ang(c),82);h+=`<text class="lbl" x="${x}" y="${y+4}" text-anchor="middle">${c>0?'+':''}${c}</text>`}}
-  const[lx,ly]=pt(-58,146),[rx,ry]=pt(58,146);
-  h+=`<text class="lbl" x="${lx}" y="${ly}" text-anchor="middle">pes</text><text class="lbl" x="${rx}" y="${ry}" text-anchor="middle">tiz</text>`;
-  $('ticks').innerHTML=h})();
+/* gösterge: ±50 cent, ortadaki çizgi tam akort */
+const ang=c=>Math.max(-50,Math.min(50,c));
+(function(){let h='';for(let x=30;x<=330;x+=15)h+=`<line class="g${(x-180)%75?'':' h'}" x1="${x}" y1="0" x2="${x}" y2="130"/>`;$('grid').innerHTML=h})();
+let trail=[];
+
+/* sazın burgu başı: kalın teller solda, ince teller sağda */
+function headSvg(){
+  const s=inst.s,n=s.length,half=Math.ceil(n/2);
+  if(!n)return'';
+  const rows={1:[130],2:[96,176],3:[72,142,212]}[half];
+  const nx=i=>n<2?180:148+i*64/(n-1);
+  let keys='',strings='',pegs='';
+  s.forEach((m,i)=>{
+    const left=i<half,y=left?rows[half-1-i]:rows[i-half],px=left?148:212,k=left?-1:1;
+    const bx=180+k*142,kx=180+k*84;
+    keys+=`<rect x="${left?kx:180+40}" y="${y-4}" width="44" height="8" rx="3" fill="url(#chr)"/><rect x="${kx-9}" y="${y-19}" width="18" height="38" rx="9" fill="url(#chr)"/>`;
+    const on=(cur&&!cur.stale&&cur.str===m)||lock===m;
+    strings+=`<path class="str${on&&running?' on':''}" stroke-width="${(1.2+(n-1-i)*(n>4?.42:.7)).toFixed(1)}" d="M${px} ${y}L${nx(i).toFixed(1)} 258V330"/>`;
+    pegs+=`<circle cx="${px}" cy="${y}" r="11" fill="url(#chr)" stroke="#3a2012"/><circle cx="${px}" cy="${y}" r="3.5" fill="#5a606a"/>`;
+    pegs+=`<g class="peg${m===lock?' lock':''}${done.has(m)?' done':''}${cur&&cur.str===m?' cur':''}" data-m="${m}" role="button" tabindex="0" aria-label="${tl(i)} ${nm(m)}, referans sesini çal"><circle cx="${bx}" cy="${y}" r="27"/><text x="${bx}" y="${y+7}">${nm(m)}</text></g>`;
+  });
+  return`<defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#4a2411"/><stop offset=".35" stop-color="#9a5427"/><stop offset=".55" stop-color="#b5682f"/><stop offset="1" stop-color="#4f2712"/></linearGradient>
+  <linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset=".45" stop-color="#9ba1aa"/><stop offset=".7" stop-color="#e3e6ea"/><stop offset="1" stop-color="#5d636c"/></linearGradient></defs>
+  ${keys}
+  <path d="M120 40C120 14 150 26 180 10C210 26 240 14 240 40C232 90 224 190 228 252H132C136 190 128 90 120 40Z" fill="url(#wood)" stroke="#d9a066" stroke-opacity=".35" stroke-width="1.5"/>
+  <g fill="none" stroke="#2a1208" stroke-opacity=".28" stroke-width="2"><path d="M146 26C138 90 156 160 144 250"/><path d="M170 18C186 80 160 170 172 250"/><path d="M200 22C190 100 214 150 198 250"/><path d="M222 30C214 80 224 170 216 250"/></g>
+  <rect x="132" y="252" width="96" height="78" fill="#241510"/><rect x="132" y="308" width="96" height="4" fill="url(#chr)"/><circle cx="180" cy="288" r="5" fill="#e9e2d2"/>
+  <rect x="130" y="252" width="100" height="9" rx="2" fill="#efe7d3"/>
+  ${strings}${pegs}`;
+}
 
 /* arayüz */
 function drawInst(){
-  $('inst').innerHTML=INST.map(i=>`<button aria-pressed="${i===inst}" data-id="${i.id}">${i.name}</button>`).join('');
+  $('inst').innerHTML=INST.map(i=>`<option value="${i.id}"${i===inst?' selected':''}>${i.name}</option>`).join('');
   drawStrings();
 }
 const tl=i=>inst.lab?inst.lab[i]:(inst.s.length-i)+'. tel';
 function drawStrings(){
-  const s=inst.s;
-  $('strings').hidden=!s.length; $('autoRow').hidden=!s.length;
-  $('strings').innerHTML=s.map((m,i)=>`<button data-m="${m}" class="${m===lock?'lock':''} ${done.has(m)?'done':''} ${cur&&cur.str===m?'cur':''}" aria-label="${tl(i)} ${nm(m)}, referans sesini çal"><b>${nm(m)}</b><span>${tl(i)}</span></button>`).join('');
-  $('auto').hidden=lock==null;
-  $('modeTxt').textContent=lock==null?'Otomatik tel algılama açık':`${nm(lock)}${inst.pc?'':oct(lock)} teline kilitli`;
+  $('head').innerHTML=headSvg();
+  $('head').style.visibility=inst.s.length?'':'hidden';
+  $('auto').hidden=!inst.s.length;
+  $('auto').setAttribute('aria-checked',lock==null);
 }
 function setA4(v){a4=Math.max(430,Math.min(450,v));$('aVal').textContent=a4+' Hz';store.set('a4',a4)}
 
-$('inst').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  inst=INST.find(i=>i.id===b.dataset.id);lock=null;done=new Set();store.set('inst',inst.id);drawInst()};
-$('strings').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  const m=+b.dataset.m;lock=m;playTone(freqOf(m));drawStrings()};
-$('auto').onclick=()=>{lock=null;drawStrings()};
+$('inst').onchange=e=>{inst=INST.find(i=>i.id===e.target.value);lock=null;done=new Set();store.set('inst',inst.id);drawInst()};
+const pick=e=>{const b=e.target.closest('.peg');if(!b)return;const m=+b.dataset.m;lock=m;playTone(freqOf(m));drawStrings()};
+$('head').onclick=pick;
+$('head').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
+$('auto').onclick=()=>{lock=lock==null?((cur&&cur.str)??inst.s[0]):null;drawStrings()};
+$('gear').onclick=()=>{const p=$('panel');p.hidden=!p.hidden;$('gear').setAttribute('aria-expanded',!p.hidden)};
 $('names').onclick=()=>{useSol=!useSol;store.set('sol',useSol);$('names').textContent=useSol?'Do Re Mi':'C D E';drawStrings()};
 $('aDown').onclick=()=>setA4(a4-1);$('aUp').onclick=()=>setA4(a4+1);
 $('names').textContent=useSol?'Do Re Mi':'C D E';setA4(a4);drawInst();
@@ -373,6 +403,7 @@ function feed(r,now){
 
 function render(now){
   const dial=$('dial'),note=$('note');
+  note.classList.toggle('idle',!cur);$('hint').classList.toggle('calm',!cur||!!cur.stale);
   if(!cur){note.innerHTML='–';note.classList.remove('stale');$('hint').textContent=running?'Teli çal':'Mikrofonu aç';$('meta').innerHTML='&nbsp;';
     dial.classList.remove('ok');okSince=0;target=0;}
   else if(cur.stale){
@@ -383,12 +414,17 @@ function render(now){
     note.innerHTML=`${nm(cur.ref)}<sub>${oct(cur.ref)}</sub>`;
     const ok=Math.abs(c)<5;
     $('hint').textContent=ok?'Tamam, akortlu':Math.abs(c)>50?(c<0?'Çok pes, teli sık':'Çok tiz, teli gevşet'):(c<0?'Pes, teli biraz sık':'Tiz, teli biraz gevşet');
-    $('meta').textContent=`${cur.f.toFixed(1)} Hz · ${c>0?'+':''}${c.toFixed(0)} cent${demo?' · demo':''}`;
+    $('meta').textContent=`${cur.f.toFixed(1)} Hz${demo?' · demo':''}`;
     dial.classList.toggle('ok',ok);
     if(ok){okSince=okSince||now;if(cur.str!=null&&now-okSince>600&&!done.has(cur.str)){done.add(cur.str);drawStrings()}}else okSince=0;
   }
   shown+=(target-shown)*.18;
-  $('needle').setAttribute('transform',`rotate(${shown.toFixed(2)} 150 160)`);
+  const live=running&&cur&&!cur.stale,x=180+shown*2.7;
+  if(live){trail.unshift(x);if(trail.length>36)trail.pop()}else if(trail.length)trail.pop();
+  $('trail').setAttribute('points',trail.map((v,i)=>`${v.toFixed(1)},${46+i*2.6}`).join(' '));
+  $('ball').setAttribute('transform',`translate(${x.toFixed(1)} 24)`);
+  $('ball').classList.toggle('off',!live);
+  $('cent').textContent=live?(cur.cents>0?'+':'')+Math.max(-99,Math.min(99,Math.round(cur.cents))):'0';
 }
 
 let lastStr,floor=.002;
@@ -433,13 +469,15 @@ async function start(){
     $('demoBtn').onclick=()=>{demo=true;$('msg').hidden=true;go()};
   }
 }
-function go(){running=true;$('start').textContent=demo?'Demoyu durdur':'Durdur';requestAnimationFrame(loop)}
+function go(){running=true;$('msg').hidden=true;$('start').textContent=demo?'Demoyu durdur':'Durdur';requestAnimationFrame(loop)}
 function stop(){running=false;cur=null;hist=[];sm=null;pend=0;$('lvl').style.width='0';
   try{micStream&&micStream.getTracks().forEach(t=>t.stop());micSrc&&micSrc.disconnect()}catch(e){}
   micStream=null;micSrc=null;
   try{window._wl&&window._wl.release()}catch(e){}
-  ctx=null;demo=false;shown=0;target=0;$('start').textContent='Mikrofonu aç ve akort et';render(performance.now())}
+  ctx=null;demo=false;shown=0;target=0;trail=[];$('start').textContent='Mikrofonu aç';render(performance.now());drawStrings()}
 $('start').onclick=start;
+/* uygulama arkaya alınınca mikrofon açık kalmasın */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
 
 /* ---------- metronom ---------- */
 const METERS=[[2,'2/4'],[3,'3/4'],[4,'4/4'],[6,'6/8']];
@@ -520,7 +558,14 @@ function diagram(fr,bar){
     else if(v!==bar)h+=`<circle class="cd" cx="${x}" cy="${y(v)}" r="6"/>`});
   return h+'</svg>';
 }
+let sel=null;
+function cBig(){
+  const L=CH[cKey].list,c=L.find(x=>x[0]===sel)||L[0];sel=c[0];
+  $('cBig').innerHTML=`${diagram(c[1],c[2])}<div><b>${c[0]}</b><small>${trName(c[0])}</small><button class="big" id="cPlay">Dinle</button></div>`;
+  $('cPlay').onclick=()=>strum(c[1],CH[cKey].tune);
+}
 function cDraw(){
+  cBig();
   $('cInst').innerHTML=Object.entries(CH).map(([k,v])=>`<button aria-pressed="${k===cKey}" data-k="${k}">${v.name}</button>`).join('');
   const L=CH[cKey].list;
   $('cList').innerHTML=GRP.map(([title,fn])=>{const items=L.filter(c=>fn(split(c[0])[2]));if(!items.length)return'';
@@ -536,15 +581,15 @@ function strum(fr,tune){
 }
 $('cInst').onclick=e=>{const b=e.target.closest('button');if(!b)return;cKey=b.dataset.k;store.set('cInst',cKey);cDraw()};
 $('cList').onclick=e=>{const b=e.target.closest('.chord');if(!b)return;const c=CH[cKey].list.find(x=>x[0]===b.dataset.c);
-  document.querySelectorAll('.chord.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');strum(c[1],CH[cKey].tune)};
+  document.querySelectorAll('.chord.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel=c[0];cBig();strum(c[1],CH[cKey].tune)};
 cDraw();
 
 /* sayfalar arası geçiş */
-const VIEWS=['home','akort','metronom','akorlar','videolar','kod'];
+const VIEWS=['akort','metronom','akorlar','videolar','kod','gizlilik'];
 function route(){
-  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';
+  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'akort';
   for(const x of VIEWS)$('v-'+x).hidden=x!==v;
-  $('back').hidden=v==='home';
+  $('back').hidden=!(v==='kod'||v==='gizlilik');
   document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v||(v==='kod'&&a.dataset.v==='videolar')));
   document.querySelectorAll('.tabs a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
   if(v!=='akort'&&running)stop();
@@ -553,7 +598,7 @@ function route(){
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-$('back').onclick=()=>{location.hash=''};
+$('back').onclick=()=>{location.hash='videolar'};
 route();
 
 $('kodForm').onsubmit=e=>{
@@ -609,6 +654,17 @@ function drawLib(){
   }
 }
 drawLib();
+
+/* panelden gelen bilgiler: destek numarası ve gizlilik metni (internet yoksa son bilinen) */
+function drawInfo(){
+  const i=store.get('info',{}),num=/^\d{11,15}$/.test(i.whatsapp||'')?i.whatsapp:'';
+  document.querySelectorAll('.wa').forEach(x=>{x.hidden=!num;x.firstElementChild.href='https://wa.me/'+num+'?text='+encodeURIComponent('Merhaba, uygulamada videolarımla ilgili yardım istiyorum.')});
+  $('privacyText').textContent=i.privacy||'';
+  $('privacyText').hidden=!i.privacy;$('privacyDefault').hidden=!!i.privacy;
+}
+drawInfo();
+if(API)fetch(API.replace(/\/$/,'')+'/api/v1/info',{headers:{Accept:'application/json'}}).then(r=>r.json())
+  .then(j=>{if(j.ok){store.set('info',{whatsapp:j.whatsapp,privacy:j.privacy});drawInfo()}}).catch(()=>{});
 
 render(0);
 
