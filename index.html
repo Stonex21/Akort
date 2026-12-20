@@ -182,6 +182,7 @@ h2{font-size:32px;font-weight:850;letter-spacing:-.045em;line-height:1.15;margin
 .lesson iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 .stack{display:flex;flex-direction:column;gap:12px;margin-top:14px;text-align:center}
 .mut{color:var(--mut);font-size:14px;margin:0}
+.legend{list-style:none;margin:14px 0;padding:0;display:grid;gap:12px}.legend li{display:flex;gap:14px;align-items:center;font-size:14px;line-height:1.35;color:var(--ink)}.legend b{display:block;font-size:15px}.legend span:last-child{color:var(--mut)}.legend b{color:var(--ink)}.lgi{flex:0 0 52px;height:44px;border-radius:12px;background:#f3f4f8;display:grid;place-items:center}.lgi svg{width:34px;height:26px}
 .form{display:flex;flex-direction:column;gap:12px;margin-top:16px}
 .form label{font-weight:800;font-size:11px;color:var(--mut);letter-spacing:.08em}
 .form input{min-height:56px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:19px;font-weight:700}
@@ -294,14 +295,14 @@ body{color:#f5f5f6}
   </section>
 
   <section class="view" id="v-videolar" hidden>
-    <div class="head"><div><span class="eyebrow">ARTEMİS MÜZİK İLE</span><h2>Derslerim</h2><p>Öğrenme yolculuğun burada.</p></div><button class="info" data-help="videolar" aria-label="Dersler yardımı"><svg class="icon"><use href="#i-info"/></svg></button></div>
-    <div class="intro"><span class="eyebrow">SADECE SANA ÖZEL</span><h3>Enstrümanını<br>keşfet.</h3><p>Satın aldığın ürüne özel derslerle adım adım ilerle.</p><div class="disc" aria-hidden="true"></div></div>
+    <div class="head"><div><span class="eyebrow">ARTEMİS MÜZİK İLE</span><h2>Videolar</h2><p>Öğrenme yolculuğun burada.</p></div><button class="info" data-help="videolar" aria-label="Videolar yardımı"><svg class="icon"><use href="#i-info"/></svg></button></div>
+    <div class="intro"><span class="eyebrow">SADECE SANA ÖZEL</span><h3>Enstrümanını<br>keşfet.</h3><p>Satın aldığın ürüne özel videolarla adım adım ilerle.</p><div class="disc" aria-hidden="true"></div></div>
     <div class="locked card" id="vEmpty">
       <div class="lockbox"><svg class="icon"><use href="#i-lock"/></svg></div>
-      <h3>Derslerin seni bekliyor</h3>
-      <p>Artemis Müzik sipariş numaranı veya sana verilen erişim kodunu girerek özel derslerine ulaş.</p>
+      <h3>Videoların seni bekliyor</h3>
+      <p>Artemis Müzik sipariş numaranı veya sana verilen erişim kodunu girerek özel videolarına ulaş.</p>
       <a class="primary" href="#kod">Sipariş veya kod gir <svg class="icon"><use href="#i-arrow"/></svg></a>
-      <div class="steps"><span><b>1</b>Kodunu gir</span><span><b>2</b>Dersini aç</span><span><b>3</b>Öğrenmeye başla</span></div>
+      <div class="steps"><span><b>1</b>Kodunu gir</span><span><b>2</b>Videonu aç</span><span><b>3</b>Öğrenmeye başla</span></div>
     </div>
     <div id="vList"></div>
     <div class="stack">
@@ -341,7 +342,7 @@ body{color:#f5f5f6}
   <a href="#akort" data-v="akort"><span class="ic"><svg class="icon"><use href="#i-tuner"/></svg></span><span>Akort</span></a>
   <a href="#metronom" data-v="metronom"><span class="ic"><svg class="icon"><use href="#i-metro"/></svg></span><span>Metronom</span></a>
   <a href="#akorlar" data-v="akorlar"><span class="ic"><svg class="icon"><use href="#i-music"/></svg></span><span>Akorlar</span></a>
-  <a href="#videolar" data-v="videolar"><span class="ic"><svg class="icon"><use href="#i-book"/></svg></span><span>Derslerim</span></a>
+  <a href="#videolar" data-v="videolar"><span class="ic"><svg class="icon"><use href="#i-book"/></svg></span><span>Videolar</span></a>
 </nav>
 <div class="backdrop" id="backdrop" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><header><h3 id="sheetTitle"></h3><button class="round" id="sheetClose" aria-label="Kapat">×</button></header><div id="sheetBody"></div></div></div>
 
@@ -406,13 +407,22 @@ function setA4(v){a4=Math.max(430,Math.min(450,v));store.set('a4',a4);const o=$(
 const HELP={akort:'Enstrümanını seç ve bir tel çal. Nokta ortadaysa ve yeşil yanıyorsa tel akorttadır. Saz seçmeden Kromatik ekranda her notayı görebilirsin.',
   metronom:'Tempoyu sürgüden ayarla, ölçünü seç ve Başlat düğmesine dokun. Dokun, tempo bul ile elle bir ritim yakalayabilirsin.',
   akorlar:'Sipariş numaranı ya da kodunu girdikten sonra gitar ya da ukulele seç. Bir akora dokunarak basış şeklini gör ve sesini dinle.',
-  videolar:'Artemis Müzik sipariş numaranı veya erişim kodunu girerek sana tanımlanmış derslere ulaşabilirsin.'};
+  videolar:'Artemis Müzik sipariş numaranı veya erişim kodunu girerek sana tanımlanmış videolara ulaşabilirsin.'};
 function openSheet(title,html){$('sheetTitle').textContent=title;$('sheetBody').innerHTML=html;$('backdrop').hidden=false;$('sheetClose').focus()}
 function closeSheet(){$('backdrop').hidden=true}
 $('sheetClose').onclick=closeSheet;
 $('backdrop').onclick=e=>{if(e.target===$('backdrop'))closeSheet()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>openSheet('Nasıl kullanılır',`<p class="mut">${HELP[b.dataset.help]}</p>`));
+const LG=(i,t,d)=>`<li><span class="lgi"><svg viewBox="0 0 28 22" aria-hidden="true">${i}</svg></span><span><b>${t}</b>${d}</span></li>`;
+function akorHelp(){
+  return `<p class="mut">Şemada teller soldan sağa kalın telden ince tele dizilir. Üstteki kalın çizgi sapın başıdır.</p><ul class="legend">`+
+    LG('<circle class="cd" cx="14" cy="11" r="6"/>','Mavi nokta','Parmağını bu tele, bu perdeye bas.')+
+    LG('<circle class="cx" cx="14" cy="11" r="5"/>','Boş daire','Bu tele hiç basma, açık (boş) tel olarak çal.')+
+    LG('<path class="cx" d="M9 6l10 10M19 6L9 16"/>','Çarpı','Bu teli çalma. Yan parmağınla hafifçe değip sustur.')+
+    LG('<rect class="cd" x="2" y="5" width="24" height="12" rx="6"/>','Uzun mavi çubuk','Tek parmağınla (genelde işaret) birkaç teli birden bas.')+
+    LG('<text class="ct" x="9" y="16" style="font-size:14px;font-weight:800">3</text>','Soldaki sayı','Şema sapın o perdesinden başlıyor, ilk satır 3. perde.')+
+    `</ul><p class="mut">Dinle düğmesiyle akorun sesini duyabilirsin.</p>`}
+document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>openSheet('Nasıl kullanılır',b.dataset.help==='akorlar'?akorHelp():`<p class="mut">${HELP[b.dataset.help]}</p>`));
 
 $('instBtn').onclick=()=>{
   openSheet('Enstrüman seç',INST.map(i=>`<button class="opt" data-i="${i.id}" aria-pressed="${i===inst}">${i.name}${i===inst?icon('i-check'):''}</button>`).join(''));
